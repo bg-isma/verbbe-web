@@ -664,6 +664,14 @@ def write_sitemap() -> None:
     <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{alt_es}" />
   </url>"""
             )
+    # Standalone pages that are not built from _src (one bilingual file each).
+    for path in ("/tv/",):
+        urls.append(
+            f"""  <url>
+    <loc>{SITE}{path}</loc>
+    <lastmod>{TODAY}</lastmod>
+  </url>"""
+        )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'

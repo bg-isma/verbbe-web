@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbbe para Android TV</title>
+<meta name="description" content="Instala Verbbe en tu Android TV, Google TV o Fire TV: escribe verbbe.com/tv en la app Downloader y descarga el APK.">
+<link rel="canonical" href="https://verbbe.com/tv/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/app-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Verbbe">
+<meta property="og:url" content="https://verbbe.com/tv/">
+<meta property="og:title" content="Verbbe para Android TV">
+<meta property="og:description" content="Tu música en la tele. Escribe verbbe.com/tv en Downloader y descarga.">
+<meta property="og:image" content="https://verbbe.com/assets/og.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+  /* Standalone on purpose: TV browsers (Downloader, Silk) are slow and basic. */
+  :root {
+    --bg: #121113;
+    --surface: #191919;
+    --elevated: #2f2e30;
+    --text: #fefefe;
+    --muted: rgba(255, 255, 255, 0.62);
+    --faint: rgba(255, 255, 255, 0.4);
+    --green: #4fff6f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: "Montserrat", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: clamp(24px, 5vh, 56px) clamp(20px, 5vw, 72px);
+  }
+  main { width: min(1040px, 100%); }
+  [hidden] { display: none !important; }
+  .top { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .top img { width: 56px; height: 56px; border-radius: 14px; }
+  .top .name { font-weight: 800; font-size: 22px; }
+  .top .lang { margin-left: auto; display: flex; gap: 6px; }
+  .lang button {
+    font: inherit; font-size: 14px; font-weight: 600;
+    color: var(--muted); background: transparent;
+    border: 2px solid transparent; border-radius: 10px; padding: 6px 10px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { color: var(--green); }
+  h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); font-size: clamp(18px, 1.8vw, 22px); margin: 0 0 32px; max-width: 46ch; }
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .download {
+    display: inline-flex; align-items: center; gap: 16px;
+    background: var(--green); color: #121113; text-decoration: none;
+    font-weight: 800; font-size: 22px;
+    padding: 20px 30px; border-radius: 18px;
+    border: 4px solid transparent; outline: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .download svg { width: 28px; height: 28px; }
+  .download small { display: block; font-size: 14px; font-weight: 600; opacity: .7; }
+  .download:focus, .download:hover { transform: scale(1.04); box-shadow: 0 0 0 4px var(--bg), 0 0 0 8px var(--text); }
+  .meta { color: var(--faint); font-size: 14px; margin: 14px 0 0; }
+  .card { background: var(--surface); border: 1px solid rgba(255,255,255,.06); border-radius: 20px; padding: 24px 26px; }
+  .card h2 { font-size: 20px; margin: 0 0 14px; }
+  ol { margin: 0; padding-left: 0; list-style: none; counter-reset: step; }
+  ol li { counter-increment: step; position: relative; padding-left: 44px; margin: 0 0 16px; color: var(--muted); }
+  ol li:last-child { margin-bottom: 0; }
+  ol li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: -1px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--elevated); color: var(--text);
+    font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol li b { color: var(--text); font-weight: 700; }
+  code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--green); font-size: 1.05em; font-weight: 600;
+  }
+  .phone { margin-top: 28px; }
+  .phone p { color: var(--muted); margin: 0; }
+  footer { margin-top: 36px; color: var(--faint); font-size: 14px; }
+  footer a { color: var(--muted); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="/assets/app-icon.png" alt="" width="56" height="56">
+    <span class="name">Verbbe</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="es">ES</button>
+      <button type="button" data-lang-btn="en">EN</button>
+    </div>
+  </div>
+
+  <div data-lang="es">
+    <h1>Tu música, en la tele.</h1>
+    <p class="lede">Verbbe para Android TV, Google TV y Fire TV. Pon tu biblioteca o tu servidor en la pantalla grande y controla la música desde el móvil.</p>
+  </div>
+  <div data-lang="en" hidden>
+    <h1>Your music, on the TV.</h1>
+    <p class="lede">Verbbe for Android TV, Google TV and Fire TV. Put your library or your server on the big screen and control the music from your phone.</p>
+  </div>
+
+  <div class="grid">
+    <div>
+      <a class="download" id="download" autofocus
+         href="https://github.com/bg-isma/verbbe/releases/latest/download/Verbbe.apk"
+         download="Verbbe.apk" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v11.6l4.3-4.3 1.4 1.4L11 18.4l-6.7-6.7 1.4-1.4 4.3 4.3V3h2zM4 20h16v2H4z"/></svg>
+        <span>
+          <span data-lang="es">Descargar para la tele</span><span data-lang="en" hidden>Download for TV</span>
+          <small>Android · APK · ~89 MB</small>
+        </span>
+      </a>
+      <p class="meta" data-lang="es">Es la misma app que en el móvil: en la tele se abre sola en modo TV.</p>
+      <p class="meta" data-lang="en" hidden>It’s the same app as on the phone: on a TV it opens in TV mode by itself.</p>
+
+      <div class="phone">
+        <div class="card" data-lang="es">
+          <h2>Conecta tu móvil</h2>
+          <p>Al abrir Verbbe en la tele verás un código. En el móvil: <b>Verbena → Unirse</b>. La tele aparece sola, o escanea el código. Desde ahí eliges canciones, pausas y cambias dónde suena.</p>
+        </div>
+        <div class="card" data-lang="en" hidden>
+          <h2>Connect your phone</h2>
+          <p>When Verbbe opens on the TV you’ll see a code. On your phone: <b>Verbena → Join</b>. The TV shows up by itself, or scan the code. From there you pick songs, pause, and choose where it plays.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-lang="es">
+      <h2>Instalar con el mando</h2>
+      <ol>
+        <li>En la tele, instala <b>Downloader</b> (de AFTVnews) desde Google Play o la Appstore de Amazon.</li>
+        <li>Permite que instale apps: <b>Ajustes → Aplicaciones → Seguridad y restricciones → Fuentes desconocidas → Downloader</b>. En Google TV, si no aparece, activa antes el modo desarrollador: <b>Ajustes → Sistema → Información</b> y pulsa 7 veces «Compilación del SO».</li>
+        <li>Abre Downloader, escribe <code>verbbe.com/tv</code> y pulsa <b>Ir</b>.</li>
+        <li>Pulsa <b>Descargar para la tele</b> y luego <b>Instalar</b>. Verbbe aparece en tus apps.</li>
+      </ol>
+    </div>
+    <div class="card" data-lang="en" hidden>
+      <h2>Install with the remote</h2>
+      <ol>
+        <li>On the TV, install <b>Downloader</b> (by AFTVnews) from Google Play or the Amazon Appstore.</li>
+        <li>Let it install apps: <b>Settings → Apps → Security &amp; restrictions → Unknown sources → Downloader</b>. On Google TV, if it isn’t there, first turn on developer mode: <b>Settings → System → About</b> and press “Android TV OS build” 7 times.</li>
+        <li>Open Downloader, type <code>verbbe.com/tv</code> and press <b>Go</b>.</li>
+        <li>Press <b>Download for TV</b>, then <b>Install</b>. Verbbe shows up in your apps.</li>
+      </ol>
+    </div>
+  </div>
+
+  <footer>
+    <span data-lang="es">Actualizar: repite el paso 3; se instala encima sin perder nada.</span>
+    <span data-lang="en" hidden>To update: repeat step 3; it installs over the old one and keeps everything.</span>
+    · <a href="/" data-lang="es">verbbe.com</a><a href="/" data-lang="en" hidden>verbbe.com</a>
+  </footer>
+</main>
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("verbbe.lang"); } catch (e) {}
+    var lang = saved || ((navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+    function apply(next) {
+      lang = next;
+      document.documentElement.lang = next;
+      var nodes = document.querySelectorAll("[data-lang]");
+      for (var i = 0; i < nodes.length; i++) nodes[i].hidden = nodes[i].getAttribute("data-lang") !== next;
+      var btns = document.querySelectorAll("[data-lang-btn]");
+      for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", String(btns[j].getAttribute("data-lang-btn") === next));
+      document.title = next === "es" ? "Verbbe para Android TV" : "Verbbe for Android TV";
+    }
+    var buttons = document.querySelectorAll("[data-lang-btn]");
+    for (var k = 0; k < buttons.length; k++) {
+      buttons[k].addEventListener("click", function () {
+        var next = this.getAttribute("data-lang-btn");
+        try { localStorage.setItem("verbbe.lang", next); } catch (e) {}
+        apply(next);
+      });
+    }
+    apply(lang);
+    // Remote-first: land on the download button so OK downloads straight away.
+    var dl = document.getElementById("download");
+    if (dl && dl.focus) dl.focus();
+  })();
+</script>
+</body>
+</html>
